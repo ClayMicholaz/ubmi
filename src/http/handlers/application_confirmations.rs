@@ -2,21 +2,20 @@ use laravel::ai::Agent;
 use laravel::inertia::{self, Page, props};
 use laravel::model::update;
 use laravel::prelude::*;
-use laravel::session::Session;
 use serde_json::json;
 
 use crate::ai::VacancyMatcher;
 use crate::http::handlers::{applications, recommendations};
-use crate::models::{Application, Match, Vacancy};
+use crate::models::{Application, Match, User, Vacancy};
 
-pub async fn show(session: Session) -> laravel::Result<Page> {
-    let application = applications::current(&session).await?;
+pub async fn show(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+    let application = applications::current(&user).await?;
 
     Ok(inertia::render("register/confirm", props! { application }))
 }
 
-pub async fn store(session: Session) -> laravel::Result<Redirect> {
-    let mut application = applications::current(&session).await?;
+pub async fn store(Authenticated(user): Authenticated<User>) -> laravel::Result<Redirect> {
+    let mut application = applications::current(&user).await?;
 
     if application.confirmed_at.is_none() {
         let matches = find_matches(&application).await?;

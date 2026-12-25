@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 import { RustArtwork } from '../welcome/artwork';
 
@@ -22,6 +22,17 @@ export default function Welcome({ laravelVersion }: Props) {
                                 With so many options available to you,
                                 <br /> we suggest you start with the following:
                             </p>
+                            <nav className="mb-4 flex gap-3">
+                                <Link
+                                    href="/signup"
+                                    className="rounded-sm bg-[#1b1b18] px-4 py-2 text-sm text-white dark:bg-[#eeeeec] dark:text-[#1C1C1A]"
+                                >
+                                    Daftar
+                                </Link>
+                                <Link href="/login" className="rounded-sm border px-4 py-2 text-sm">
+                                    Masuk
+                                </Link>
+                            </nav>
 
                             <ul className="mb-4 flex flex-col lg:mb-6">
                                 <li className="relative flex items-center gap-4 py-2 before:absolute before:top-1/2 before:bottom-0 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]">

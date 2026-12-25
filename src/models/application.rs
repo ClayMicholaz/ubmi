@@ -27,7 +27,9 @@ pub struct Match {
 #[model]
 pub struct Application {
     pub id: u64,
+    pub user_id: Option<u64>,
     pub name: String,
+    pub nim: Option<String>,
     pub major: String,
     pub age: i32,
     pub gender: String,
@@ -36,6 +38,8 @@ pub struct Application {
     pub semester: i32,
     pub experience: Option<String>,
     pub skills: String,
+    #[serde(skip)]
+    pub profile_photo_path: Option<String>,
     #[serde(skip)]
     pub cv_path: String,
     pub confirmed_at: Option<Timestamp>,

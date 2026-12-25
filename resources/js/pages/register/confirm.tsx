@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 
 const labels = {
     name: 'Nama',
+    nim: 'NIM',
     major: 'Jurusan',
     age: 'Umur',
     gender: 'Gender',
@@ -36,8 +37,11 @@ export default function Confirm({ application }: { application: Record<keyof typ
                 >
                     {processing ? 'AI sedang menyaring…' : 'Konfirmasi'}
                 </button>
-                <Link href="/register" className="underline">
-                    Isi ulang
+                <Link href="/profile/edit" className="underline">
+                    Edit profil
+                </Link>
+                <Link href="/profile" className="underline">
+                    Profil
                 </Link>
             </div>
         </main>

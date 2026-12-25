@@ -17,6 +17,17 @@ Laravel for Rust is a full-stack web framework built for ambitious applications.
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## UBMI Internship Application
+
+- `GET /signup` creates an account with a name, username, email, and password. After signing in, applicants complete their NIM and profile details at `/profile/edit`.
+- The former `/register` profile form is removed; `/register/confirmation` remains for completed applicant profiles.
+- `GET /login` and `POST /logout` manage the session.
+- `/profile` shows the applicant profile and submitted vacancies. `/profile/edit` updates profile data, CV, and photo. Deleting the profile requires the current password and removes its related applications and uploaded files.
+- `/register/recommendations` lists matching vacancies. Applicants can submit or withdraw an application from that page or from their profile.
+- The Todo API is a separate resource at `/api/todos`.
+
+Run `laravel migrate` after pulling these changes to apply the pending Todo, profile ownership, username, NIM, and vacancy application migrations.
+
 ## Learning Laravel
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
