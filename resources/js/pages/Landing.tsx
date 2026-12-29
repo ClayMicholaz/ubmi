@@ -27,17 +27,13 @@ export default function LandingPage() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/10"
                 />
-                <div className="absolute right-4 top-4 z-30 flex items-center gap-3 sm:right-7 sm:top-6 sm:gap-4">
-                    <Link
-                        href="/login"
-                        className="rounded-lg border border-[#5e0011] bg-white/90 px-4 py-2 text-sm font-semibold text-[#5e0011] shadow-sm transition-colors hover:bg-[#5e0011] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e0011] sm:px-5 sm:py-2.5 sm:text-base"
-                    >
-                        Login
-                    </Link>
-                    <Link href="/" aria-label="UBMI home" className="block h-11 w-32 overflow-hidden sm:h-14 sm:w-40">
-                        <img src="/images/logo.png" alt="" className="h-full w-full object-cover object-center" />
-                    </Link>
-                </div>
+                <Link
+                    href="/"
+                    aria-label="UBMI home"
+                    className="absolute right-4 top-4 z-30 block h-11 w-32 overflow-hidden sm:right-7 sm:top-6 sm:h-14 sm:w-40"
+                >
+                    <img src="/images/logo.png" alt="" className="h-full w-full object-cover object-center" />
+                </Link>
                 <header className="absolute left-1/2 top-[16%] z-10 w-full max-w-7xl -translate-x-1/2 px-6 text-left sm:top-[10%] lg:px-12">
                     <div className="max-w-2xl">
                         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#5e0011] sm:text-sm">
